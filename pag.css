@@ -1,0 +1,67 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+.inicio{
+    margin-top: 20px;
+    margin-left: 20px;
+}
+
+.sair{
+    color: red;
+}
+
+.caixa{
+    background-color: antiquewhite;
+
+}
+
+.caixa{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 100px;
+    flex-direction: column;
+    height: 500px;
+}
+
+.foto-texto{
+    display: flex;
+    gap: 50px;
+}
+
+.img{
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+}
+
+.links-rede{
+    height: 20px;
+    width: 20px;
+    margin-bottom: 5px;
+}
+
+.lado-esquerdo{
+    display: flex;
+    flex-direction: column;
+}
+
+.lado-direito{
+    
+}
+
+.sobremim{
+    margin-top: 30px;
+}
+
+.title{
+    margin-bottom: 30px;
+}
+
+.redessociais{
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}

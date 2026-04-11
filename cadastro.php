@@ -51,12 +51,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <!DOCTYPE html>
 <html lang="pt-br">
+    <link rel="stylesheet" href="styleC.css">
 <head>
 <meta charset="UTF-8">
 <title>Cadastro</title>
 </head>
 <body>
-<h2>Cadastro</h2>
+
+<section class="cadastro">
+
+
+<h2 class="p-cadastro">Cadastro</h2>
 
 <?php if ($erro): ?>
 <p style="color:red;"><?= htmlspecialchars($erro) ?></p>
@@ -66,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <p style="color:green;">Cadastro realizado com sucesso! <a href="login.php">Faça login</a></p>
 <?php endif; ?>
 
-<form method="post">
+<form method="post" class="formulario">
     <p>
         <label>Nome:<br>
             <input type="text" name="nome" required>
@@ -87,9 +92,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="password" name="senha" required>
         </label>
     </p>
-    <button type="submit">Cadastrar</button>
+    <div class="buttondiv"><button type="submit" class="btCadastro">Cadastrar</button></div>
+
+    <p><a href="login.php" class="login">Já tem conta? Faça login</a></p>
+    <div class="redessociais">
+        <img src="./img/facebook (1).png" alt="teste" >
+        <img src="./img/google (1).png" alt="teste">
+        <img src="./img/instagram.png" alt="teste">
+    </div>
+
+
 </form>
 
-<p><a href="login.php">Já tem conta? Faça login</a></p>
+
+
+</section>
 </body>
 </html>

@@ -37,15 +37,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
 <meta charset="UTF-8">
 <title>Login</title>
+<link rel="stylesheet" href="styleL.css">
 </head>
 <body>
-<h2>Login</h2>
+
+<section class="login">
+<h2 class="p-login">Login</h2>
 
 <?php if ($erro): ?>
 <p style="color:red;"><?= htmlspecialchars($erro) ?></p>
 <?php endif; ?>
 
-<form method="post">
+<form method="post" class="formulario">
     <p>
         <label>E-mail:<br>
             <input type="email" name="email" required>
@@ -56,9 +59,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="password" name="senha" required>
         </label>
     </p>
-    <button type="submit">Entrar</button>
+    <button type="submit" class="btLogin">Entrar</button>
+    <p><a href="cadastro.php" class="login1">Não tem conta? Cadastre-se</a></p>
 </form>
 
-<p><a href="cadastro.php">Não tem conta? Cadastre-se</a></p>
+
+</section>
 </body>
 </html>
