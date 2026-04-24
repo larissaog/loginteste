@@ -51,10 +51,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <!DOCTYPE html>
 <html lang="pt-br">
-    <link rel="stylesheet" href="styleC.css">
+    <link rel="stylesheet" href="styleC.css?v=2">
 <head>
 <meta charset="UTF-8">
 <title>Cadastro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
 

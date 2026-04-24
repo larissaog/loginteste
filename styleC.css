@@ -68,3 +68,34 @@ input{
 }
 
 
+@media (max-width: 480px){
+    
+
+
+
+
+
+
+
+
+
+
+}
+
+@media (max-width: 768px){
+    .formulario{
+        width: 300px;
+        height: 450px;
+    }
+
+    input{
+    width: 250px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    height: 25px;
+}
+
+.btCadastro{
+    margin-left: 50px;
+}
+}

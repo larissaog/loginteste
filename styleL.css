@@ -60,3 +60,37 @@ input{
     font-size: 40px;
     font-family: "Miranda Sans", sans-serif;
 }
+
+@media (max-width: 480px){
+    .formulario{
+        width: 300px;
+        height: 250px;
+    }
+
+    input{
+    width: 250px;
+    height: 25px;
+    }
+
+    .btLogin{
+        margin-left: 50px;
+    }
+
+}
+
+@media (max-width: 768px){
+     .formulario{
+        width: 300px;
+        height: 250px;
+    }
+
+    input{
+    width: 250px;
+    height: 25px;
+    }
+
+    .btLogin{
+        margin-left: 50px;
+    }
+
+}

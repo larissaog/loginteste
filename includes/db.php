@@ -1,60 +1,64 @@
 <?php
-function db(): PDO{
-    // cria uma funcao chamada "db" que vai devolver uma conexão PDO com o banco de dados
-    static $pdo;
-    // a variavel $pdo é "static", ou seja, se a função for chamada de novo, 
-    // ela reaproveita a mesma conexão (não cria uma nova a cada vez)
-    if (!$pdo){
-        // verifica se ainda não existe conexão ativa
-        // O ! em PHP é o operador lógico de negação, também conhecido como "NOT".
-        // Ele inverte o valor lógico de uma expressão:
-        // Se a expressão for verdadeira (true), o ! a transforma em falsa (false).
-        // Se for falsa (false), o ! a transforma em verdadeira (true).
-        try{
-            // tenta executar o bloco abaixo(se der erro, o catch vai tratar)
-            $dsn= 'mysql:host=127.0.0.1;dbname=usuariosteste;charset=utf8mb4';
-            // define a string de conexão(DSN) dizendo o tipo de banco (mysql),
-            // o servidor (127.0.0.1 -> local ), o nome do banco de dados (larissa01),
-            // e o conjunto de caracteres (utf8mb4).
-            $pdo=new PDO(
-                $dsn,                                 
-                'root',
-                '',
-                // caminho do banco
-                // usuario do banco (no XAMPP geralmente é "root")
-                // senha do banco (no XAMPP normalmente fica vazia)
-                 [
-                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, 
-                    // DEFINE QUE SE DER ERRO, o PDO vai lançar uma exceção (erro visível)
-                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                    // define que quando buscar dados, eles virão como arrays associativos
-                    // (ou seja, com nomes das colunas, e não números)
+// Inicia o código PHP
 
-                 ]
+function db() {
+// Cria uma função chamada "db"
+// Sempre que você quiser acessar o banco, vai chamar: db()
 
-                 );
-                 echo "<b> Conectado com sucesso ao banco!</b>";
-                //  mostra a mensagem direto na tela se a conexão der certo
-   
-            
-        }catch (PDOException $e){
-            // se der algum erro no bloco try (acima), cai aqui
-            echo "<b> Erro ao conectar ao banco: </b>". $e->getMessage();
-            // Mostra a mensagem de erro diretamente na tela
+try {
+// O bloco "try" tenta executar o código
+// Se algo der errado, o "catch" vai capturar o erro
 
-            exit;
-            // encerra a execução do script (opcional)
-        }
- 
-}
+// 🔍 Verifica onde o código está rodando
+// $_SERVER é uma variável global do PHP com informações do servidor
+// SERVER_NAME retorna o nome do servidor (ex: localhost ou domínio online)
+if ($_SERVER['SERVER_NAME'] === 'localhost') {
 
-return $pdo;
-// retorna objeto de conexão
+// ============================
+// 🔵 CONFIGURAÇÃO LOCAL (SEU PC)
+// ============================
+
+// DSN = Data Source Name (informações de conexão)
+$dsn = 'mysql:host=127.0.0.1;dbname=usuariosteste;charset=utf8mb4';
+// mysql → tipo do banco
+// host=127.0.0.1 → servidor local (seu PC)
+// dbname=usuariosteste → nome do banco local
+// charset=utf8mb4 → suporta acentos e emojis
+
+$user = 'root';
+// Usuário padrão do MySQL no XAMPP
+
+$pass = '';
+// Senha do banco local (geralmente vazia no XAMPP)
+
+} else {
+
+// ============================
+// 🌐 CONFIGURAÇÃO ONLINE
+// ============================
+
+$dsn = 'mysql:host=sql301.infinityfree.com;dbname=if0_41632609_userslar;charset=utf8mb4';
+// host → servidor do InfinityFree
+// dbname → nome do banco online (com prefixo)
+
+$user = 'if0_41632609';
+// Usuário do banco online
+
+$pass = 'tPa9yE9WJQzS';
+// Senha do banco online
 
 }
 
-// chama a função automaticamente se o arquivo for aberto direto no navegador
-if (basename(__FILE__)===basename($_SERVER['SCRIPT_FILENAME'])){
-    db();
-    // executa a conexão e mostra a mensagem na tela
+// Aqui acontece a conexão de verdade
+return new PDO($dsn, $user, $pass);
+// PDO = classe que cria conexão com banco
+// return → devolve essa conexão pra quem chamou a função
+
+} catch (PDOException $e) {
+// Se der erro na conexão, entra aqui
+
+die("Erro ao conectar: " . $e->getMessage());
+// die() encerra o programa imediatamente
+// $e->getMessage() mostra o erro específico (ex: senha errada, banco inexistente, etc)
+}
 }

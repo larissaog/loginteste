@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
 <meta charset="UTF-8">
 <title>Login</title>
-<link rel="stylesheet" href="styleL.css">
+<link rel="stylesheet" href="styleL.css?v=2">
 </head>
 <body>
 
